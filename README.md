@@ -90,3 +90,40 @@ Core1 [core1/] devops toolchain
        * [bin/cbs]
 </pre>
  
+# Logger
+
+lightweight, 0-overhead on release builds
+thread aware, log timeliness can be examined by thread or merged into a single timeline
+
+log lib files: [deps](us/gov/log)
+
+include file: [inc file](us/gov/logs.inc)
+
+## functions
+
+    log_pstart  -  call on process start
+    log_start   -  call on thread start
+
+    log         - regular log line
+    tee         - log + output to console
+    logdump     - logs object
+    log_stacktrace  
+
+    log_info
+    log_dir
+    
+
+## usage
+
+At the top any compilation unit define:
+    
+    #include <us/gov/logs.inc>
+    
+    #define loglevel "<subsystem>"
+    #define logclass "<class>"
+
+
+log function
+
+    log("added hall address", i.first, us::gov::socket::client::endpoint(i.second.net_address, i.second.port), seen);
+
